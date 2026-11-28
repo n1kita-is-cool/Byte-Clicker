@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byte Clicker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="favicon-32x32a.png">
+</head>
+<body>
+  <header>
+    <h1 class="glitch" data-text="BYTE CLICKER">BYTE CLICKER</h1>
+  </header>
+
+  <main class="game">
+    <section class="left">
+      <div class="counter"><span id="glitchCount">0</span><small>Glitches</small></div>
+      <div class="rates"><span>per second: <b id="gps">0</b></span><span>per click: <b id="cpc">1</b></span></div>
+      <div id="buff" class="buff" hidden></div>
+      <div class="clickzone" id="zone">
+        <button id="clickBtn" aria-label="Click to glitch">🦠</button>
+      </div>
+      <p class="hint" id="hint">Click the bug to make glitches.</p>
+      <button id="casinoBtn" class="qbtn">🎰 Enter the Casino</button>
+    </section>
+
+    <section class="right">
+      <nav class="tabs" role="tablist">
+        <button class="tab on" data-tab="gens">Generators</button>
+        <button class="tab" data-tab="ups">Upgrades <i id="upBadge" hidden></i></button>
+        <button class="tab" data-tab="ach">Achievements</button>
+        <button class="tab" data-tab="boot">Reboot</button>
+        <button class="tab" data-tab="set">Stats</button>
+      </nav>
+
+      <div class="panel on" id="p-gens">
+        <div class="qty">Buy:
+          <button data-q="1" class="on">1</button><button data-q="10">10</button><button data-q="100">100</button><button data-q="max">Max</button>
+        </div>
+        <div id="gens"></div>
+      </div>
+      <div class="panel" id="p-ups"><button id="buyAll" class="qbtn">Buy all affordable</button><div id="ups"></div></div>
+      <div class="panel" id="p-ach"><p id="achSum" class="muted"></p><div id="achs"></div></div>
+      <div class="panel" id="p-boot">
+        <h2>System Reboot</h2>
+        <p>Wipe your glitches, generators and upgrades to gain <b>Kernel Points</b>. Each point gives a permanent +5% to everything and can also be spent on perks below. Achievements and Kernel Points are kept.</p>
+        <p>Unlocks at 1M glitches in a run. You would gain: <b id="kpGain">0</b> Kernel Points.</p>
+        <button id="bootBtn" class="big">Reboot</button>
+        <h2 class="gap">Kernel perks</h2>
+        <p class="muted">Available Kernel Points: <b id="kpAvail">0</b>. Points you spend still count for the +5% bonus.</p>
+        <div id="perks"></div>
+      </div>
+      <div class="panel" id="p-set">
+        <h2>Stats</h2>
+        <dl id="stats"></dl>
+        <h2>Settings</h2>
+        <div class="row">
+          <button id="muteBtn">Sound: on</button>
+          <button id="exportBtn">Export save</button>
+          <button id="importBtn">Import save</button>
+          <button id="resetBtn" class="danger">Delete save</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="casino" id="casino" hidden>
+    <div class="cbar"><button id="backBtn">&larr; Back to the game</button><div>Glitches: <b id="cGlitch">0</b></div></div>
+    <h2 class="ctitle">Glitch Casino</h2>
+    <div class="betbox">
+      <label for="bet">Your bet</label>
+      <input id="bet" type="number" min="1" value="10" inputmode="numeric">
+      <button data-b="min">Min</button><button data-b="half">&frac12;</button><button data-b="dbl">2x</button><button data-b="max">Max</button>
+    </div>
+    <p id="cMsg" class="cmsg"></p>
+    <div class="games">
+      <div class="gcard"><h2>Coin Flip</h2><p>Call it right and win double. 50% chance.</p><div class="gout"><div class="coin" id="coin"><b class="f h">H</b><b class="f t">T</b></div></div><div class="row"><button id="heads">Heads</button><button id="tails">Tails</button></div></div>
+      <div class="gcard"><h2>Slots</h2><p>Three match: x15 (triple 7: x50). Two match: bet back.</p><div class="gout reels" id="slotOut"><span class="reel">🎰</span><span class="reel">🎰</span><span class="reel">🎰</span></div><button id="spin">Spin</button></div>
+      <div class="gcard"><h2>Risk Dice</h2><p>Win chance <b id="chanceV">50</b>%, pays x<b id="payV">1.94</b>. Lower odds pay more.</p><input id="chance" type="range" min="5" max="95" value="50" aria-label="Win chance"><div class="gout" id="diceOut">🎲</div><div class="track"><i class="zone" id="dzone"></i><i class="mark" id="dmark"></i></div><button id="roll">Roll under 50</button></div>
+    </div>
+    <p class="muted small">The casino uses in-game glitches only. Winnings do not count toward Kernel Points.</p>
+  </section>
+
+  <footer class="credits">
+    <p>👾 Created by: <strong>NikoByte</strong></p>
+    <p>🤖 Code buddy: Glitch (your AI teammate)</p>
+    <p>🎨 Style: Neon Retro Vibes</p>
+  </footer>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="box">
+      <h2 id="mTitle"></h2>
+      <p id="mText"></p>
+      <textarea id="mArea" rows="5" spellcheck="false" hidden></textarea>
+      <p id="mMsg" class="muted"></p>
+      <div class="row"><button id="mOk"></button><button id="mCopy" hidden>Copy</button><button id="mCancel">Cancel</button></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
